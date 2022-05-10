@@ -26,3 +26,5 @@ Server-side doe ik het volgende:
 
     io.emit('movie', movie);
 ```
+
+Een probleem waar ik lang tegenaan liep, was dat elke keer als er een nieuwe speler bij kwam dat de connectie opnieuw werd uitgevoerd bij elke speler waardoor uiteindelijk de chat message die een speler stuurde meerdere keren getoond werd. Dit kwam doordat ik de socket connection deed in de route /game. Dus elke keer als deze route werd geladen, werd alles wat in de connection stond opnieuw uitgevoerd. Door de socket connection buiten de route te zetten, was het probleem opgelost.
